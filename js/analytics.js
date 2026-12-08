@@ -83,6 +83,15 @@
     };
   }
 
+  function adAdjustedRevenue(sales, ads) {
+    // 기존 SKU 통합 집계가 완전한 기간만 사용한다. 기준 기간은 두 집계 모두 분석일을 제외한다.
+    const baseline = sales.avgRevenue === null || ads.avgSpend === null ? null : sales.avgRevenue - ads.avgSpend;
+    const today = sales.today.revenue === null || ads.spend === null ? null : sales.today.revenue - ads.spend;
+    const difference = today === null || baseline === null ? null : today - baseline;
+    const rate = baseline > 0 ? AX.change(today, baseline) : null;
+    return { baseline, today, difference, rate };
+  }
+
   function analyzeProduct(product, coverage, date, settings) {
     const sales = analyzeSales(coverage.days, settings);
     const stock = analyzeStock(coverage.inventory, sales, date, settings);
@@ -175,7 +184,7 @@
     else if (stock?.belowSafety || stock?.excess || adRisk || salesRisk) status = "caution";
     else if (issues.length) status = "hold";
     else if (plannedIncrease) status = "watch";
-    return { product, sales, stock, ads, promotions, status, issues, facts, candidates, evidence, followups: [...new Set(followups)] };
+    return { product, sales, stock, ads, adAdjustedRevenue: adAdjustedRevenue(sales, ads), promotions, status, issues, facts, candidates, evidence, followups: [...new Set(followups)] };
   }
 
   function promotionEvidence(rows, dateField) {

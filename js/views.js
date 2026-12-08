@@ -119,7 +119,7 @@
     const item = state.report.items.find(row => row.product.sku === state.route.arg)
       || state.report.items.find(row => row.product.sku === state.selectedSku) || state.report.items[0];
     if (!item) return { html: heading("원인분석", "데이터 관리에서 상품 마스터를 적용하세요.") };
-    const { product, sales, stock, ads } = item;
+    const { product, sales, stock, ads, adAdjustedRevenue } = item;
     const trend = sales.trend.map(row => ({ ...row, missing: row.launched && !row.complete }));
     const record = stock?.inventory;
     const inventoryBody = record ? statRows([
@@ -136,6 +136,19 @@
       ["광고비 변화", AX.rateText(ads.spendRate)], ["ROAS · 7일 통합", display(ads.baselineRoas, "%")],
       ["ROAS · 당일", display(ads.todayRoas, "%")], ["ROAS 상대 변화", AX.rateText(ads.roasRate)]
     ]) + '<p class="panel-note">광고 기여 매출은 플랫폼별로 중복 기여될 수 있습니다. 매출 지표는 판매 CSV에서 집계합니다.</p>';
+    const adjusted = adAdjustedRevenue;
+    const comparisonNote = adjusted.difference === null
+      ? '<p class="panel-note">해당 기간의 판매·광고 자료가 모두 갖춰져야 계산할 수 있습니다.</p>'
+      : adjusted.baseline <= 0 ? '<p class="panel-note">직전 7일 평균 기준값이 0원 이하이면 변화율을 표시하지 않습니다.</p>' : "";
+    const adjustedBody = '<section class="ad-adjusted-revenue" aria-labelledby="ad-adjusted-title">' +
+      '<header class="panel-header"><div><h3 id="ad-adjusted-title">광고비 차감 매출</h3><p>상품 단위 · 전체 판매 채널과 광고 플랫폼</p></div></header>' +
+      statRows([
+        ["직전 7일 평균", display(adjusted.baseline, "원")],
+        ["분석일", display(adjusted.today, "원")],
+        ["변화 금액", (adjusted.difference > 0 ? "+" : "") + display(adjusted.difference, "원")],
+        ["변화율", AX.rateText(adjusted.rate)]
+      ]) + '<p class="panel-note">매출에서 광고비만 차감한 참고 지표이며 상품 원가, 물류비, 판매 수수료 등은 반영하지 않습니다.</p>' +
+      comparisonNote + '</section>';
     const finding = (name, values, fallback) => '<section class="finding"><h3>' + name + "</h3>" + list(values, fallback) + "</section>";
     return {
       html: heading("원인분석", "상품 단위로 관찰된 변화와 관련 데이터, 추가 확인 사항을 살펴봅니다.") +
@@ -162,7 +175,7 @@
         finding("추가 확인 사항", item.followups, "추가 확인이 필요한 항목이 없습니다.") +
         "</div></section>" + chart(trend, "units", "30일 판매량 추이", "일별 수치 보기", false) +
         '<div class="two-grid"><section class="panel"><header class="panel-header"><div><h2>재고 및 입고</h2><p>SKU 통합 가용재고</p></div></header>' +
-        inventoryBody + '</section><section class="panel"><header class="panel-header"><div><h2>광고 성과</h2><p>직전 7일과 분석일 비교</p></div></header>' + adBody + '</section></div>' +
+        inventoryBody + '</section><section class="panel"><header class="panel-header"><div><h2>광고 성과</h2><p>직전 7일과 분석일 비교</p></div></header>' + adBody + adjustedBody + '</section></div>' +
         '<section class="panel"><header class="panel-header"><div><h2>프로모션</h2><p>진행 여부와 적용 채널</p></div></header>' +
         (item.promotions.length ? '<ul class="promotion-list">' + item.promotions.map(row => '<li><span class="promo-tag">' + labels[row.state] +
           "</span><div><strong>" + escape(row.promotion_name) + "</strong><small>" + escape(row.channel) + " · " + row.start_date + " ~ " + row.end_date +
