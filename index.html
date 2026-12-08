@@ -12,6 +12,7 @@
   <script defer src="js/validation.js"></script>
   <script defer src="js/rules.js"></script>
   <script defer src="js/analytics.js"></script>
+  <script defer src="js/briefing.js"></script>
   <script defer src="data/sample-data.js"></script>
   <script defer src="js/charts.js"></script>
   <script defer src="js/views.js"></script>
@@ -32,7 +33,7 @@
         <a href="#data" data-route="data"><i class="nav-icon icon-data" aria-hidden="true"></i>데이터 관리</a>
         <a href="#settings" data-route="settings"><i class="nav-icon icon-settings" aria-hidden="true"></i>분석 설정</a>
       </nav>
-      <div class="sidebar-foot"><span class="beta">BETA</span><span>v0.1 <span aria-hidden="true">·</span> AX PROJECT #001</span></div>
+      <div class="sidebar-foot"><span class="beta">v0.1.1 Beta</span></div>
     </aside>
     <div class="workspace">
       <header class="topbar">
@@ -43,6 +44,16 @@
       <footer>본 서비스는 가상 데이터를 활용한 AX 포트폴리오이며 특정 기업의 실제 내부 시스템이나 운영 데이터를 사용하지 않았습니다.</footer>
     </div>
   </div>
+  <dialog id="usage-guide" class="usage-guide" aria-labelledby="usage-guide-title">
+    <h2 id="usage-guide-title">사용 가이드</h2>
+    <p>가상 데이터 기반 PoC입니다. 기본 샘플로 이커머스 운영 이상징후와 대응 우선순위를 확인할 수 있습니다.</p>
+    <ol>
+      <li><strong>종합현황·이상징후</strong>에서 분석일과 긴급 상품을 확인합니다.</li>
+      <li><strong>원인분석</strong>에서 상품별 근거와 추가 확인 사항을 살펴봅니다. 브리핑 복사 버튼으로 전체 긴급 상품을 공유할 문구를 복사합니다.</li>
+      <li><strong>데이터 관리·분석 설정</strong>에서 CSV를 검증해 적용하거나 판단 기준을 조정합니다.</li>
+    </ol>
+    <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+  </dialog>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
   <noscript>이 서비스는 Chrome, Edge 등에서 JavaScript를 켜야 실행됩니다.</noscript>
 </body>

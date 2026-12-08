@@ -132,7 +132,7 @@ footer { color: var(--muted); font-size: .81rem; padding-block: 12px 25px; }
 }
 .hero::after { content: ""; position: absolute; z-index: -1; width: 510px; aspect-ratio: 1; right: -43px; top: -160px; background: repeating-radial-gradient(circle at center, transparent, transparent 37px, #a7ccff29 38px, transparent 39px); border-radius: 50%; }
 .hero h1 { font-size: clamp(2.2rem, 4vw, 3.05rem); margin: 6px 0 9px; }
-.hero p:last-child { color: #e2ecfb; font-size: .96rem; }
+.hero p:not(.hero-kicker) { color: #e2ecfb; font-size: .96rem; }
 .hero-kicker { display: flex; align-items: center; gap: 8px; font: 750 .76rem system-ui, sans-serif; letter-spacing: .11em; color: #d0e2ff; }
 .hero-kicker span { width: 12px; height: 2px; background: #95bcff; }
 .hero-period { flex: 0 0 auto; text-align: left; min-width: 177px; padding: 14px 18px; background: #102d59d9; border: 1px solid #adcaff4d; border-radius: 11px; }
@@ -217,6 +217,18 @@ td small { margin-top: 3px; color: var(--muted); font-size: .76rem; }
 .muted { color: var(--muted); }
 .product-heading, .data-overview, .file-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 18px; }
 .product-heading, .data-overview { margin-bottom: 14px; }
+.guide-button { margin-top: 12px; }
+.usage-guide { width: min(480px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 14px; color: inherit; padding: 18px; }
+.usage-guide::backdrop { background: rgb(16 32 52 / 55%); }
+.usage-guide p, .usage-guide li { margin-top: 8px; }
+.usage-guide ol { padding-inline-start: 24px; }
+.usage-guide form { display: flex; justify-content: flex-end; }
+.briefing-panel { padding: 14px 18px; margin-bottom: 14px; }
+.briefing-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.briefing-controls p, #briefing-status { color: var(--muted); font-size: .89rem; }
+.briefing-controls button, .guide-button { min-height: 44px; }
+#briefing-status:not(:empty), #briefing-fallback { margin-top: 8px; }
+#briefing-text { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; resize: vertical; }
 .product-heading h2 { margin-top: 4px; font-size: 1.43rem; }
 .product-heading label { flex: 0 1 300px; color: var(--muted); font-size: .84rem; font-weight: 680; min-width: 0; }
 .product-heading select { display: block; width: 100%; margin-top: 4px; font-weight: 650; }
@@ -294,7 +306,6 @@ td small { margin-top: 3px; color: var(--muted); font-size: .76rem; }
   main { padding-block-start: 14px; }
   .sidebar { padding-inline: 13px; }
   .sidebar-foot { right: 13px; }
-  .sidebar-foot > span:last-child { display: none; }
   .navigation { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 2px; }
   .navigation a { justify-content: center; padding: 5px 1px; font-size: .75rem; min-height: 39px; text-align: center; white-space: normal; word-break: keep-all; line-height: 1.2; }
   .navigation .nav-icon { display: none; }
@@ -303,7 +314,7 @@ td small { margin-top: 3px; color: var(--muted); font-size: .76rem; }
   .location strong { font-size: .85rem; }
   .date-control { gap: 5px; font-size: .78rem; justify-content: flex-end; }
   .hero { padding: 15px 16px; gap: 12px; display: grid; }
-  .hero p:last-child { font-size: .88rem; }
+  .hero p:not(.hero-kicker) { font-size: .88rem; }
   .hero h1 { margin-block: 5px 6px; font-size: 2.16rem; }
   .hero-period { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; min-width: 0; width: fit-content; padding: 5px 8px; }
   .hero-period strong { font-size: .94rem; margin: 0; }
@@ -326,6 +337,7 @@ td small { margin-top: 3px; color: var(--muted); font-size: .76rem; }
   .two-grid, .findings-grid { grid-template-columns: minmax(0,1fr); }
   .file-toolbar, .product-heading, .data-overview { align-items: stretch; flex-direction: column; }
   .product-heading label { flex: 0 0 auto; }
+  .briefing-controls { flex-direction: column; align-items: stretch; }
   .setting-row { grid-template-columns: minmax(0,1fr) minmax(0,95px); }
   .panel-header { padding-inline: 13px; }
   .preview th, .preview td { padding: 7px 8px; }

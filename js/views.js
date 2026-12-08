@@ -66,7 +66,8 @@
       '</small></span><span class="chevron" aria-hidden="true"></span></a>').join("");
     return {
       html: '<section class="hero"><div><p class="hero-kicker"><span></span> COMMERCE OPERATIONS</p><h1 id="page-title">종합현황</h1>' +
-        '<p>판매·재고·광고·프로모션 데이터를 한곳에서 살펴보고, 우선 대응할 상품을 확인하세요.</p></div>' +
+        '<p>판매·재고·광고·프로모션 데이터를 한곳에서 살펴보고, 우선 대응할 상품을 확인하세요.</p>' +
+        '<button type="button" class="guide-button" data-action="show-guide" aria-haspopup="dialog">사용 가이드</button></div>' +
         '<div class="hero-period"><span>30일 분석 기간</span><strong>' + period + '</strong><small>기준일 ' + date + "</small></div></section>" +
         '<div class="dashboard-tools"><h2>운영 지표</h2><div class="filter-group">' +
         '<div class="filter-control"><label for="brand-filter">브랜드</label><select id="brand-filter">' + option("", "전체 브랜드", state.brand) + brands.map(brand => option(brand, brand, state.brand)).join("") + "</select></div>" +
@@ -138,6 +139,11 @@
     const finding = (name, values, fallback) => '<section class="finding"><h3>' + name + "</h3>" + list(values, fallback) + "</section>";
     return {
       html: heading("원인분석", "상품 단위로 관찰된 변화와 관련 데이터, 추가 확인 사항을 살펴봅니다.") +
+        '<section class="panel briefing-panel" aria-label="운영 브리핑"><div class="briefing-controls"><div><h2>운영 브리핑</h2>' +
+        '<p id="briefing-scope">현재 분석 기준일의 전체 긴급 상품을 복사합니다.</p></div>' +
+        '<button type="button" class="button-primary" data-action="copy-briefing" aria-describedby="briefing-scope">슬랙·카톡 브리핑 복사</button></div>' +
+        '<p id="briefing-status" role="status"></p><div id="briefing-fallback" hidden>' +
+        '<label for="briefing-text">직접 복사할 브리핑</label><textarea id="briefing-text" rows="6" readonly></textarea></div></section>' +
         '<section class="panel product-heading"><div>' + badge(item.status) + '<h2>' + escape(product.product_name) + '</h2><p>' +
         escape(product.brand) + " · SKU " + escape(product.sku) + " · " + escape(product.category) + '</p></div>' +
         '<label for="product-select">상품 선택<select id="product-select">' +

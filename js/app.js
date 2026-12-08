@@ -30,6 +30,31 @@
     announcement.textContent = message;
   }
 
+  async function copyBriefing(button) {
+    const briefing = AX.buildBriefing(state.report);
+    const status = document.getElementById("briefing-status");
+    const fallback = document.getElementById("briefing-fallback");
+    button.disabled = true;
+    status.textContent = "";
+    try {
+      await navigator.clipboard.writeText(briefing);
+      status.textContent = "전체 긴급 상품 브리핑을 복사했습니다.";
+      fallback.hidden = true;
+    } catch {
+      status.textContent = "클립보드에 복사하지 못했습니다. 아래 내용을 직접 복사하세요.";
+      const text = fallback.querySelector("textarea");
+      text.value = briefing;
+      fallback.hidden = false;
+      if (button.isConnected) {
+        text.focus();
+        text.select();
+      }
+    } finally {
+      button.disabled = false;
+      if (button.isConnected && fallback.hidden && document.activeElement === document.body) button.focus();
+    }
+  }
+
   function render() {
     state.route = parseRoute();
     const page = state.route.page;
@@ -204,6 +229,8 @@
     const button = event.target.closest("button");
     if (!button) return;
     const { chart, download: sample, action, remove } = button.dataset;
+    if (action === "show-guide") { document.getElementById("usage-guide").showModal(); return; }
+    if (action === "copy-briefing") { copyBriefing(button); return; }
     if (sample) { download(sample); return; }
     if (chart) {
       state.chartField = chart;
