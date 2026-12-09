@@ -2,6 +2,7 @@
   "use strict";
 
   const sampleDate = "2026-12-07";
+  const appTitle = document.title;
   const main = document.getElementById("main");
   const dateInput = document.getElementById("reference-date");
   const announcement = document.getElementById("announcement");
@@ -62,8 +63,9 @@
       state.selectedSku = state.route.arg;
     }
     const title = AX.views.titles[page];
+    dateInput.closest(".date-control").hidden = page === "profitability";
     locationLabel.textContent = title;
-    document.title = title + " | JAYU Commerce AX Intelligence";
+    document.title = title + " | " + appTitle;
     document.querySelectorAll("[data-route]").forEach(link => {
       if (link.dataset.route === page) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -203,6 +205,10 @@
   main.addEventListener("change", event => {
     const input = event.target;
     if (input.dataset.upload) { stageFile(input); return; }
+    if (input.id === "profitability-product") {
+      window.location.hash = "#profitability/" + encodeURIComponent(input.value);
+      return;
+    }
     if (input.id === "product-select") {
       window.location.hash = "#analysis/" + encodeURIComponent(input.value);
       return;
